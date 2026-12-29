@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#2a0a4a;color:white;overflow-x:hidden}
+.script{font-family:'Great Vibes',cursive}
+section{min-height:100vh;display:none;padding:25px 18px 40px;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;background:linear-gradient(180deg,#2a0a4a,#6a1fa2,#b45cff,#e8b4ff);background-size:cover}
+section.active{display:flex}
+.card{background:rgba(255,255,255,.18);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.35);border-radius:22px;padding:22px;width:100%;max-width:380px}
+input{width:100%;padding:14px;border-radius:30px;border:none;outline:none;text-align:center;font-size:15px;background:rgba(0,0,0,.35);color:white}
+input::placeholder{color:#ddd}
+.btn{background:linear-gradient(90deg,#ff4da6,#a855f7);color:white;border:none;padding:13px 28px;border-radius:30px;font-weight:600;margin-top:14px;cursor:pointer;width:100%;font-size:16px;box-shadow:0 8px 20px rgba(255,0,150,.4)}
+.btn2{background:rgba(255,255,255,.25);border:1px solid white}
+h1{font-size:38px;line-height:1.1}
+p{font-size:14px;line-height:1.6;opacity:.95}
+.flowers{position:absolute;top:0;left:0;width:100%;display:flex;justify-content:space-between;pointer-events:none;font-size:28px}
+.count{width:160px;height:160px;border:4px solid rgba(255,255,255,.6);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:70px;margin:20px 0;background:rgba(255,255,255,.12)}
+/* Memories */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:400px}
+.memo{background:white;color:#333;border-radius:16px;overflow:hidden;cursor:pointer}
+.memo img{width:100%;height:130px;object-fit:cover}
+.memo span{display:block;padding:8px;font-size:12px;font-weight:600}
+/* Wheel */
+#wheel{width:300px;height:300px;border-radius:50%;border:6px solid white;position:relative;overflow:hidden;margin:20px 0;transition:transform 4s cubic-bezier(.15,.9,.25,1)}
+.slice{position:absolute;width:50%;height:50%;left:50%;top:0;transform-origin:0 100%;display:flex;align-items:flex-start;justify-content:center;padding-top:18px;font-size:10px;font-weight:700;color:white;text-align:center}
+.pointer{font-size:30px;margin-top:-10px}
+/* Letter */
+.letter{background:#fffbe8;color:#444;padding:22px;border-radius:12px;text-align:left;font-family:'Great Vibes',cursive;font-size:24px;line-height:1.5;max-width:380px;width:100%;min-height:260px}
+.envelope{width:300px;height:180px;background:#e8c8ff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:50px;cursor:pointer;position:relative}
+.promise{background:rgba(255,255,255,.2);padding:13px;border-radius:30px;margin:7px 0;width:100%;max-width:360px;font-size:14px}
+.hidden{opacity:0;transform:translateY(10px);transition:.5s}
+.show{opacity:1;transform:none}
+#popup{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:99;padding:20px}
+#popup .card{background:#3b0a66;text-align:center}
+.big-img{width:100%;border-radius:16px;margin-top:10px}
+</style>
+</head>
+<body>
+
+<!-- 1 PASSWORD -->
+<section class="active" id="s1">
+<div class="flowers"><span>🌸🌸🌸</span><span>🌙</span></div>
+<h1 class="script" style="font-size:32px">Enter Password ❤️</h1>
+<div class="card" style="margin-top:15px">
+<div style="font-size:50px">🔐</div>
+<p style="margin-bottom:12px">Enter Password 💜</p>
+<input type="password" id="pass" placeholder="Enter your secret password">
+<button class="btn" onclick="unlock()">Unlock ♡</button>
+<p id="err" style="color:#ffd1e8;margin-top:10px"></p>
+</div>
+<div style="font-size:60px;margin-top:10px">🧸💜🎁</div>
+</section>
+
+<!-- 2 COUNTDOWN -->
+<section id="s2">
+<h1 class="script">Welcome to Our New<br>Year Celebration</h1>
+<div class="card" style="margin-top:15px"><p>Every second with you is my favourite kind of magic. Let's walk into 2027 together, hand in hand. 💜</p></div>
+<div class="count" id="count">10</div>
+<button class="btn" id="beginBtn" style="display:none" onclick="go('s3')">Let's Begin 💖</button>
+</section>
+
+<!-- 3 MEMORIES -->
+<section id="s3">
+<h1 class="script">Our Beautiful<br>Memories of 2026</h1>
+<div class="grid" style="margin-top:15px">
+<div class="memo" onclick="openMemo('Cosy movie nights with you','https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600')"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSX07dXpjVHHfjoR8J0rQ5V9iHTqTddqjE-mRCuQph7hA&s=10"><span>Cosy movie nights with you</span></div>
+<div class="memo" onclick="openMemo('Collecting shells and memories','https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600')"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRCeVojlAELcdFOYdN5vuQxjoYhA9ubOZZ2mYzc3HZnA&s=10"><span>Collecting shells and memories</span></div>
+<div class="memo" onclick="openMemo('Picnics and sweet little chats','https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600')"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9R2IeAevyGWWECn_tH8Q7opDNR1hY0s6rTq8EpYkCrA&s=10"><span>Picnics and sweet little chats</span></div>
+<div class="memo" onclick="openMemo('Dancing in the rain together','https://images.unsplash.com/photo-1428592953211-077101b2021b?w=600')"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQ5Skx_FsVFJH6dh2pjom0oqJQngG-7yAS_THMNvtZ4w&s=10"><span>Dancing in the rain together</span></div>
+<div class="memo" onclick="openMemo('Long rides, holding you close','https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=600')"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReSyrGgnn69GDtJ72QSwSpkXIKrlxuyMEy2leGZC7GBg&s=10"><span>Long rides, holding you close</span></div>
+<div class="memo" onclick="openMemo('City lights, your hand in mine','https://images.unsplash.com/photo-1514565131-fce0801e5785?w=600')"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRibSnJ2285L_RRAkJmKZLJxra9WT56IsHWN2xJFeMFPg&s=10"><span>City lights, your hand in mine</span></div>
+</div>
+<button class="btn" onclick="go('s4')">Next ♡</button>
+</section>
+
+<!-- 4 WHEEL -->
+<section id="s4">
+<h1 class="script">Spin the Love Wheel</h1>
+<p>Let's see what surprise destiny has for you! ❤️</p>
+<div class="pointer">▼</div>
+<div id="wheel"></div>
+<button class="btn" onclick="spin()">Spin 💫</button>
+<button class="btn btn2" onclick="go('s5')">Next ♡</button>
+</section>
+
+<!-- 5 LETTER -->
+<section id="s5">
+<h1 class="script">A Letter for You 💌</h1>
+<p>A Special Letter for Someone Special</p>
+<div class="envelope" id="env" onclick="openLetter()">💌<br><small style="font-size:12px">Tap the envelope</small></div>
+<div class="letter" id="letterBox" style="display:none"></div>
+<button class="btn" onclick="go('s6')">Next ♡</button>
+</section>
+
+<!-- 6 PROMISES -->
+<section id="s6">
+<h1 class="script">My Promises<br>to You in 2027</h1>
+<div id="promises" style="width:100%;display:flex;flex-direction:column;align-items:center;margin-top:12px"></div>
+<button class="btn" onclick="reveal()">Reveal a promise 💫</button>
+<button class="btn btn2" onclick="go('s7')">Next ♡</button>
+</section>
+
+<!-- 7 FINAL -->
+<section id="s7">
+<h1 class="script">Happy New<br>Year 2027 ❤️</h1>
+<div class="card"><p>Another year, and my heart still chooses you. May 2027 bring you endless smiles, answered prayers and all the love you deserve.</p></div>
+<button class="btn" onclick="surprise()">One Last Surprise ✨</button>
+<div id="final" style="display:none;margin-top:15px" class="card">
+<h1 style="font-size:50px">🎆 2027 🎆</h1>
+<p style="font-size:18px" class="script">Happy New Year, my love! Of all my wishes for 2027, the biggest one already came true: you. ❤️</p>
+<button class="btn" onclick="location.reload()">Replay 🔁</button>
+</div>
+<img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=600" class="big-img">
+</section>
+
+<div id="popup"><div class="card"><h2 id="popTitle" class="script" style="font-size:32px"></h2><p id="popText"></p><img id="popImg" class="big-img" style="display:none"><button class="btn" onclick="closePop()">Close ♡</button></div></div>
+
+<script>
+const PASSWORD="iloveyou"; // <-- yahan apna password likho
+function go(id){document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function unlock(){if(document.getElementById('pass').value.toLowerCase()===PASSWORD){go('s2');let n=10;let t=setInterval(()=>{n--;document.getElementById('count').innerText=n;if(n<=0){clearInterval(t);document.getElementById('beginBtn').style.display='block'}},600)}else{document.getElementById('err').innerText="Wrong password, try again 💔"}}
+// Memories popup
+function openMemo(t,img){document.getElementById('popTitle').innerText=t;document.getElementById('popText').innerText="This memory is my favourite 💜";let im=document.getElementById('popImg');im.src=img;im.style.display='block';document.getElementById('popup').style.display='flex'}
+function closePop(){document.getElementById('popup').style.display='none'}
+// Wheel
+const items=["Tight Hug","Say I Love You 3 Times","Make Me Laugh 😂","Send a Voice Note","Love Confession 💌","Promise for 2027","Sing a Song","Send a Kiss 😘","Jackpot - My Heart ❤️","Give Me a Compliment","Dance With Me","Watch a Movie Together"];
+const wheel=document.getElementById('wheel');
+const colors=["#ff4da6","#a855f7","#ffcc00","#7c3aed","#ec4899","#8b5cf6"];
+items.forEach((it,i)=>{let d=document.createElement('div');d.className='slice';d.style.transform=`rotate(${i*30}deg)`;d.style.background=colors[i%colors.length];d.innerHTML=`<span style="transform:rotate(0deg);display:block;width:60px">${it}</span>`;wheel.appendChild(d)});
+let deg=0;
+function spin(){deg+=1800+Math.floor(Math.random()*360);wheel.style.transform=`rotate(${deg}deg)`;setTimeout(()=>{let idx=Math.floor(Math.random()*items.length);document.getElementById('popTitle').innerText="Destiny says 😂";document.getElementById('popText').innerText=items[idx]+" - Your mission is to make me smile! 😊";document.getElementById('popImg').style.display='none';document.getElementById('popup').style.display='flex'},4200)}
+// Letter
+let letterText="My dearest,<br><br>As 2026 says goodbye, I keep thinking about how much softer my days became because of you. Thank you for every laugh, every patient moment and every reason to smile.<br><br>In 2027, I wish you peace, joy and dreams that come true. And I hope I get to be right beside you for all of them.<br><br>Happy New Year, my love.<br>Forever yours 💜";
+function openLetter(){document.getElementById('env').style.display='none';let b=document.getElementById('letterBox');b.style.display='block';let i=0;let t=setInterval(()=>{b.innerHTML=letterText.slice(0,i);i+=2;if(i>letterText.length)clearInterval(t)},15)}
+// Promises
+const promises=["I will listen with my whole heart.","I will make you smile, even on hard days.","I will always be honest with you.","I will cheer for every dream of yours.","I will make time for us.","I will say sorry and mean it.","I will choose you, every single day."];
+let pi=0;
+function reveal(){if(pi<promises.length){let d=document.createElement('div');d.className='promise hidden';d.innerText="❤️ "+promises[pi];document.getElementById('promises').appendChild(d);setTimeout(()=>d.classList.add('show'),50);pi++}}
+function surprise(){document.getElementById('final').style.display='block';for(let i=0;i<40;i++){let s=document.createElement('div');s.innerText=['🎆','💜','✨','❤️','🌸'][Math.floor(Math.random()*5)];s.style.position='fixed';s.style.left=Math.random()*100+'vw';s.style.top=Math.random()*100+'vh';s.style.fontSize='26px';s.style.zIndex='999';document.body.appendChild(s);setTimeout(()=>s.remove(),2500)}}
+</script>
+</body>
+</html>
